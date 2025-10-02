@@ -1,0 +1,132 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2865
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;}
+{\colortbl;\red255\green255\blue255;}
+{\*\expandedcolortbl;;}
+\paperw11900\paperh16840\margl1440\margr1440\vieww11520\viewh8400\viewkind0
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 <!DOCTYPE html>\
+<html lang="es">\
+<head>\
+<meta charset="UTF-8">\
+<meta name="viewport" content="width=device-width,initial-scale=1">\
+<title>Cargador Multiusos | Tienda Oficial</title>\
+\
+<!-- ----------  ESTILOS  ---------- -->\
+<style>\
+:root\{--brand:#e55137;--radius:10px;--shadow:0 8px 20px rgba(0,0,0,.08);\}\
+*\{box-sizing:border-box;margin:0;padding:0\}\
+body\{font-family:"Inter",Arial,sans-serif;background:#fafafa;color:#222;line-height:1.5;display:flex;justify-content:center;padding:40px\}\
+h1\{font-size:2rem;margin-bottom:18px;font-weight:600\}\
+button\{font:inherit\}\
+\
+.product-card\{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:32px;max-width:640px;width:100%\}\
+\
+.packs\{display:flex;gap:16px;margin-bottom:28px\}\
+.pack\{flex:1;padding:18px 12px;border:2px solid #d9d9d9;border-radius:var(--radius);cursor:pointer;transition:border .2s,transform .2s\}\
+.pack:hover\{transform:translateY(-2px)\}\
+.pack.active\{border-color:var(--brand)\}\
+.price\{font-weight:600;font-size:1.1rem;margin-bottom:4px\}\
+.save\{font-size:.85rem;color:var(--brand)\}\
+\
+.btn-cart\{display:block;width:100%;background:var(--brand);color:#fff;border:0;border-radius:8px;padding:16px;font-size:1rem;cursor:pointer;transition:background .25s\}\
+.btn-cart:hover\{background:#c6472e\}\
+\
+.ship-time\{margin:14px 0 4px;font-size:.9rem;color:#555\}\
+\
+hr\{border:0;border-top:1px solid #eee;margin:32px 0\}\
+\
+.specs\{display:grid;grid-template-columns:1fr 1fr;gap:12px 8px;font-size:.88rem\}\
+.specs div:nth-child(odd)\{color:#555\}\
+\
+.footer-note\{text-align:center;font-size:.8rem;color:#777;margin-top:26px\}\
+\
+.drawer\{\
+  position:fixed;top:0;right:-400px;width:360px;max-width:88%;height:100%;\
+  background:#fff;box-shadow:-4px 0 16px rgba(0,0,0,.15);padding:32px 24px 24px;\
+  transition:right .35s cubic-bezier(.4,0,.2,1);z-index:100;\
+  display:flex;flex-direction:column\
+\}\
+.drawer.open\{right:0\}\
+.drawer h2\{font-size:1.3rem;margin-bottom:18px;font-weight:600\}\
+.close\{position:absolute;top:18px;right:22px;font-size:1.4rem;line-height:1;cursor:pointer;border:0;background:0;color:#888\}\
+\
+.line\{display:flex;justify-content:space-between;margin-bottom:14px;font-size:.95rem\}\
+.checkout\{margin-top:auto;background:var(--brand);color:#fff;border:0;border-radius:6px;padding:14px;font-size:1rem;cursor:pointer\}\
+.checkout:hover\{background:#c6472e\}\
+</style>\
+</head>\
+\
+<body>\
+  <main class="product-card">\
+\
+    <h1>Cargador Multiusos USB-C | 65 W</h1>\
+\
+    <!-- PACKS -->\
+    <section class="packs" id="packs">\
+      <div class="pack active" data-qty="1" data-price="29.99">\
+        <div class="price">1 u \'97 \'8029.99</div>\
+        <div class="save">Ahorra 20 %</div>\
+      </div>\
+      <div class="pack" data-qty="2" data-price="55.98">\
+        <div class="price">2 u \'97 \'8055.98</div>\
+        <div class="save">Ahorra 25 %</div>\
+      </div>\
+      <div class="pack" data-qty="3" data-price="79.97">\
+        <div class="price">3 u \'97 \'8079.97</div>\
+        <div class="save">Ahorra 30 %</div>\
+      </div>\
+    </section>\
+\
+    <!-- CTA -->\
+    <button class="btn-cart" id="addCart">A\'f1adir al carrito</button>\
+    <div class="ship-time">\uc0\u8764  Env\'edo 24-48 h</div>\
+\
+    <hr>\
+\
+    <!-- ESPECIFICACIONES (contenido adicional minimal) -->\
+    <section class="specs">\
+      <div>Potencia m\'e1x.</div><div>65 W</div>\
+      <div>Peso</div><div>120 g</div>\
+      <div>Puertos</div><div>USB-C x2 / USB-A x1</div>\
+      <div>Garant\'eda</div><div>2 a\'f1os</div>\
+    </section>\
+\
+    <p class="footer-note">\uc0\u9889  Carga r\'e1pida para port\'e1tiles, tablets y m\'f3viles.</p>\
+  </main>\
+\
+  <!-- ----------  DRAWER CARRITO  ---------- -->\
+  <aside class="drawer" id="drawer">\
+    <button class="close" aria-label="Cerrar" id="close">\'d7</button>\
+    <h2>Tu carrito</h2>\
+    <div id="cartLines"></div>\
+    <button class="checkout">Finalizar compra</button>\
+  </aside>\
+\
+<!-- ----------  SCRIPTS  ---------- -->\
+<script>\
+const packs=document.querySelectorAll('.pack');\
+const drawer=document.getElementById('drawer');\
+const cartLines=document.getElementById('cartLines');\
+\
+packs.forEach(p=>p.addEventListener('click',()=>\{\
+  packs.forEach(x=>x.classList.remove('active'));\
+  p.classList.add('active');\
+\}));\
+\
+document.getElementById('addCart').addEventListener('click',()=>\{\
+  const sel=document.querySelector('.pack.active');\
+  const qty=Number(sel.dataset.qty);\
+  const price=parseFloat(sel.dataset.price).toFixed(2);\
+\
+  cartLines.innerHTML=`\
+    <div class="line"><span>Cargador \'d7 $\{qty\}</span><span>\'80$\{price\}</span></div>\
+    <div class="line" style="font-weight:600"><span>Total</span><span>\'80$\{price\}</span></div>`;\
+  drawer.classList.add('open');\
+\});\
+\
+document.getElementById('close').onclick=()=>drawer.classList.remove('open');\
+</script>\
+</body>\
+</html>\
+}
